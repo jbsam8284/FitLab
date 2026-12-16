@@ -1,4 +1,4 @@
-/* FitLab app: screens, saving, graphs and reports. The maths lives in fit.js, models.js, stats.js and expr.js. */
+/* JB Fit app: screens, saving, graphs and reports. The maths lives in fit.js, models.js, stats.js and expr.js. */
 (function () {
   'use strict';
 
@@ -441,14 +441,14 @@
 
   function renderHome() {
     current.d = null;
-    document.title = 'FitLab';
+    document.title = 'JB Fit';
     var list = items.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; });
     var html = [];
     html.push('<section class="hero"><h1>Fit a curve to your readings and know how far to trust it.</h1>' +
-      '<p>Enter your readings. FitLab fits a straight line, a ready-made curve or your own formula, gives every parameter with its uncertainty, checks the fit, compares models and works out the answers you need, such as the best speed or the time a tank runs dry. Graphs come out ready for a paper or a slide.</p>' +
+      '<p>Enter your readings. JB Fit fits a straight line, a ready-made curve or your own formula, gives every parameter with its uncertainty, checks the fit, compares models and works out the answers you need, such as the best speed or the time a tank runs dry. Graphs come out ready for a paper or a slide.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="custom">New fit</button>' +
       '<button type="button" class="secondary" data-act="import">Open a fit file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install FitLab</strong>' +
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Fit</strong>' +
       '<p>Add it to your home screen. It works without internet, in the lab or the field too.</p></div>' +
       '<button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
@@ -474,32 +474,32 @@
         '<span class="muted small">' + esc(t.blurb) + '</span></button></li>');
     });
     html.push('</ul>');
-    html.push('<p class="footnote">Your fits are saved on this device only. Nothing is sent anywhere. <a href="#/about">How FitLab works</a></p>');
+    html.push('<p class="footnote">Your fits are saved on this device only. Nothing is sent anywhere. <a href="#/about">How JB Fit works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
 
   function renderAbout() {
     current.d = null;
-    document.title = 'How it works · FitLab';
+    document.title = 'How it works · JB Fit';
     var models = MD.MODELS.filter(function (m) { return !m.custom; }).map(function (m) {
       return '<tr><td>' + esc(m.name) + '</td><td class="formula-cell">y = ' + X.toHtml(X.parse(m.formula)) + '</td><td class="small">' + esc(m.help) + '</td></tr>';
     }).join('');
     main.innerHTML = '<article class="prose">' +
       '<p><a href="#/" class="back">← All fits</a></p>' +
-      '<h1>How FitLab works</h1>' +
-      '<p>FitLab finds the values of a model’s parameters that bring the curve closest to the readings, by weighted least squares, and then says how well they are known and how well the model fits.</p>' +
+      '<h1>How JB Fit works</h1>' +
+      '<p>JB Fit finds the values of a model’s parameters that bring the curve closest to the readings, by weighted least squares, and then says how well they are known and how well the model fits.</p>' +
       '<h2>Data</h2><p>Each line holds x and y, and can add the standard uncertainty of y and of x. A line that starts with # stays in the table and on the graph but is left out of the fit, so a doubtful point can be tried both ways. A first line of column names is skipped.</p>' +
       '<h2>Ready-made models</h2><div class="table-wrap"><table class="mini"><thead><tr><th>Model</th><th>Formula</th><th>Use</th></tr></thead><tbody>' + models + '</tbody></table></div>' +
       '<p>Your own formula can use + − * / ^, brackets, pi and the functions sqrt, exp, ln, log, abs, sin, cos, tan and their inverses, sinh, cosh, tanh and sind, cosd, tand. Every name other than x becomes a parameter, up to 12. Derivatives are worked out symbolically from the formula.</p>' +
-      '<h2>The fit</h2><p>FitLab minimises χ² = Σ wᵢ (yᵢ − f(xᵢ))² by the Levenberg–Marquardt method with Marquardt’s scaling, solving each step by QR factorisation for accuracy. Starting values for the ready-made models come from a grid search combined with straight least squares; for your own formula, from many short trial fits from scattered starting points (multi-start), keeping the best.</p>' +
+      '<h2>The fit</h2><p>JB Fit minimises χ² = Σ wᵢ (yᵢ − f(xᵢ))² by the Levenberg–Marquardt method with Marquardt’s scaling, solving each step by QR factorisation for accuracy. Starting values for the ready-made models come from a grid search combined with straight least squares; for your own formula, from many short trial fits from scattered starting points (multi-start), keeping the best.</p>' +
       '<p>Weights: with no uncertainties every point counts the same (wᵢ = 1). With uncertainties u(yᵢ), wᵢ = 1/u²(yᵢ). Uncertainties in x are included by the effective variance method, u²ᵢ = u²(yᵢ) + (f′(xᵢ) u(xᵢ))², repeated until the fit settles.</p>' +
       '<h2>Parameter uncertainties</h2><p>The covariance matrix is C = (JᵀWJ)⁻¹, with J the matrix of derivatives at the best fit. When the uncertainties you gave are taken as exact, C is used as it is and intervals use the normal distribution. When they are not given, or are taken as relative, C is scaled by χ²/ν (ν = n − p) and intervals use the t-distribution with ν degrees of freedom. The correlation matrix shows which parameters trade off against each other.</p>' +
       '<h2>Goodness of fit</h2><p>χ², reduced χ² (χ²/ν) and, with exact uncertainties, the probability of a χ² at least this large; R² and adjusted R² (weighted when the fit is weighted); the residual standard deviation; and the Wald–Wolfowitz runs test on the signs of the residuals, which picks up a curve that runs above the points over one stretch and below over another.</p>' +
       '<h2>Bands and answers</h2><p>The confidence band shows where the true curve lies: f(x) ± k √(gᵀCg), with g the derivatives of the curve with respect to the parameters. The prediction band shows where a new reading would fall, adding the scatter of single points (when it is the same for every point). Answers, such as the value at a given x, the x where the curve reaches a value, the highest point or the area under the curve, carry an uncertainty propagated from C by the same rule.</p>' +
       '<h2>Comparing models</h2><p>Models are ranked by the corrected Akaike information criterion AICc, with Akaike weights showing how strongly the data favour each, and the Bayesian information criterion BIC alongside. With exact uncertainties AIC = χ² + 2p; otherwise AIC = n ln(χ²/n) + 2(p + 1), counting the scatter as a parameter. A difference below about 2 means the data cannot tell the two models apart.</p>' +
       '<h2>Straightening the data</h2><p>The Model step can fit to ln y, log y, 1/y, y², √y or the same of x. Uncertainties are carried through the change, so a straight-line fit to ln y is properly weighted. Fitting the curve itself is usually better; straightening is there to look at the data and to match older methods.</p>' +
-      '<h2>Checked against NIST</h2><p>FitLab’s fitting was tested on the 26 nonlinear regression problems of the NIST Statistical Reference Datasets (all but Nelson). From NIST’s second starting values, every problem reaches the certified parameter values to at least 6 significant digits and the certified residual sum of squares. From the first, harder, starting values, 22 converge directly and the other four (MGH10, MGH17, BoxBOD and Eckerle4) reach the certified result with FitLab’s multi-start search, which is used automatically for your own formulas. The certified standard errors agree as well, except for Lanczos1, whose residuals are at the limit of computer precision.</p>' +
+      '<h2>Checked against NIST</h2><p>JB Fit’s fitting was tested on the 26 nonlinear regression problems of the NIST Statistical Reference Datasets (all but Nelson). From NIST’s second starting values, every problem reaches the certified parameter values to at least 6 significant digits and the certified residual sum of squares. From the first, harder, starting values, 22 converge directly and the other four (MGH10, MGH17, BoxBOD and Eckerle4) reach the certified result with JB Fit’s multi-start search, which is used automatically for your own formulas. The certified standard errors agree as well, except for Lanczos1, whose residuals are at the limit of computer precision.</p>' +
       '<p class="muted">A good fit shows that a model describes the readings, not that it is the true law behind them. Answers beyond the range of the readings rest on the model holding there too.</p>' +
       '</article>';
   }
@@ -531,7 +531,7 @@
   var current = { d: null, step: null };
   function renderItem(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · FitLab';
+    document.title = d.title + ' · JB Fit';
     main.innerHTML = itemHeader(d, step) + '<div id="step" class="step"></div>' + stepNav(d, step);
     renderStep();
     var act = main.querySelector('.tab.active');
@@ -620,7 +620,7 @@
       '<section class="card"><h2>Weighting</h2>' + weightSeg +
       '<label class="field">Confidence level for intervals and bands<select data-f="level">' + LEVELS.map(function (l) { return '<option value="' + l[0] + '"' + (d.level === l[0] ? ' selected' : '') + '>' + esc(l[1]) + '</option>'; }).join('') + '</select></label></section>' +
       '<details class="card help"><summary>Straighten the data first (optional)</summary>' +
-      '<p>Some curves become straight lines when one or both axes are changed. FitLab carries the uncertainties through the change.</p>' +
+      '<p>Some curves become straight lines when one or both axes are changed. JB Fit carries the uncertainties through the change.</p>' +
       '<ul class="plain small"><li>Exponential y = A e<sup>kx</sup>: ln y against x</li><li>Power law y = A x<sup>n</sup>: ln y against ln x</li><li>Saturation y = Mx/(K + x): 1/y against 1/x (Lineweaver–Burk)</li><li>Draining tank h = h₀(1 − t/t<sub>e</sub>)²: √h against t</li></ul>' +
       '<div class="form-grid"><label class="field">x is fitted as' + txSel('x') + '</label><label class="field">y is fitted as' + txSel('y') + '</label></div>' +
       '<p class="small muted">With a change chosen, the model, answers and graph all work on the changed values. Choose a straight line to fit them.</p></details>';
@@ -730,7 +730,7 @@
     if (!A.ok) return needFit(d, A);
     return resultCard(d, A) +
       '<section class="card"><h2>Answers</h2>' + answersTable(d, A) + answerEditor(d, A) +
-      (A.answers.some(function (a) { return a.ok; }) ? '<div class="btn-row"><button type="button" class="secondary small-btn" data-act="to-measurelab">Save answers for MeasureLab</button></div>' : '') + '</section>' +
+      (A.answers.some(function (a) { return a.ok; }) ? '<div class="btn-row"><button type="button" class="secondary small-btn" data-act="to-measurelab">Save answers for JB Measure</button></div>' : '') + '</section>' +
       '<section class="card"><h2>Parameters</h2><p class="formula-view">' + modelFormulaHtml(d) + '</p>' + paramTable(d, A) + '</section>' +
       '<section class="card"><h2>How good is the fit?</h2>' + verdictList(d, A) + goodnessTable(d, A) + '</section>' +
       (A.r.corr && A.model.params.length > 1 ? '<section class="card"><h2>Correlation between parameters</h2>' + corrTable(A) + '</section>' : '') +
@@ -836,7 +836,7 @@
     var A = analyse(d);
     if (!A.ok) return { ok: false, html: needFit(d, A) };
     var r = A.r, parts = [], data = A.fd.data;
-    parts.push('<header class="r-head"><p class="r-brand">FitLab curve fit report</p><h1>' + esc(d.title) + '</h1>' +
+    parts.push('<header class="r-head"><p class="r-brand">JB Fit curve fit report</p><h1>' + esc(d.title) + '</h1>' +
       '<p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(d.y.name || d.y.sym) + ' against ' + esc(d.x.name || d.x.sym) + ' · ' + plural(r.n, 'point', 'points') + '</p></header>');
     parts.push('<section><h2>Result</h2>' + resultHead(d, A).replace('<h2 class="big-result', '<p class="big-result').replace(/<\/h2>$/, '</p>') + plainBox(d, A) + goodnessTiles(d, A) + '</section>');
     if (A.answers.length) parts.push('<section><h2>Answers</h2>' + answersTable(d, A, true) + '</section>');
@@ -854,7 +854,7 @@
     parts.push('<section><h2>Readings and residuals</h2>' + (d.tx !== 'none' || d.ty !== 'none' ? '<p class="small">Fitted as ' + esc(gx.label(d.x.sym)) + ' and ' + esc(gy.label(d.y.sym)) + '.</p>' : '') + residualTable(d, A) +
       (A.fd.rows.some(function (x) { return x.off; }) ? '<p class="small">Left out of the fit: ' + A.fd.rows.filter(function (x) { return x.off; }).map(function (x) { return '(' + niceNum(x.x) + ', ' + niceNum(x.y) + ')'; }).join(', ') + '.</p>' : '') +
       (d.note ? '<p class="small">' + esc(d.note) + '</p>' : '') + '</section>');
-    parts.push('<footer class="r-foot"><p>Made with FitLab. Method: least squares by the Levenberg–Marquardt method' + (r.mode !== 'none' ? ' with weights 1/u²' : '') + (data.sx ? ' and x uncertainties by effective variance' : '') +
+    parts.push('<footer class="r-foot"><p>Made with JB Fit. Method: least squares by the Levenberg–Marquardt method' + (r.mode !== 'none' ? ' with weights 1/u²' : '') + (data.sx ? ' and x uncertainties by effective variance' : '') +
       '; parameter covariance (JᵀWJ)⁻¹' + (r.mode === 'given' ? ' with the uncertainties taken as exact' : ' scaled by χ²/ν') + '; intervals with k = ' + (isFinite(r.kf) ? r.kf.toFixed(2) : '–') + '; answers and bands by propagation of the covariance; model comparison by AICc. ' +
       (d.example ? 'The readings come from a template and are examples. ' : '') + 'Answers beyond the readings assume the model holds there.</p></footer>');
     return { ok: true, html: '<article class="report">' + parts.join('') + '</article>' };
@@ -866,7 +866,7 @@
       '<button type="button" class="secondary" data-act="print">Print or save as PDF</button>' +
       '<button type="button" class="secondary" data-act="csv">Download data and fit (CSV)</button>' +
       '<button type="button" class="secondary" data-act="export">Save fit as a file</button></div>' +
-      '<p class="small muted">The report is a web page you can open on any device, email or print. The CSV opens in Excel or Google Sheets. The fit file opens again in FitLab.</p>' + rb.html;
+      '<p class="small muted">The report is a web page you can open on any device, email or print. The CSV opens in Excel or Google Sheets. The fit file opens again in JB Fit.</p>' + rb.html;
   }
   var reportCss = null;
   function getReportCss() {
@@ -912,10 +912,10 @@
   function measureLabFile(d, A) {
     var inputs = A.answers.filter(function (a) { return a.ok && a.u > 0; }).map(function (a) {
       return { sym: a.q.id, name: a.q.name || a.q.id, unit: a.q.unit || '', mode: 'value', value: a.v,
-        B: [{ name: 'Curve fit in FitLab (standard uncertainty)', dist: 'std', a: a.u, dof: isFinite(A.r.nuT) ? A.r.nuT : null }] };
+        B: [{ name: 'Curve fit in JB Fit (standard uncertainty)', dist: 'std', a: a.u, dof: isFinite(A.r.nuT) ? A.r.nuT : null }] };
     });
     var first = inputs[0];
-    return { app: 'MeasureLab', version: 1, measurement: { title: d.title + ' (from FitLab)', out: { sym: 'y', name: first ? first.name : '', unit: first ? first.unit : '' }, formula: first ? first.sym : '', inputs: inputs, corr: [], settings: { level: 0.9545 } } };
+    return { app: 'MeasureLab', version: 1, measurement: { title: d.title + ' (from JB Fit)', out: { sym: 'y', name: first ? first.name : '', unit: first ? first.unit : '' }, formula: first ? first.sym : '', inputs: inputs, corr: [], settings: { level: 0.9545 } } };
   }
 
   // ---------- events ----------
@@ -982,7 +982,7 @@
       var A0 = analyse(d);
       if (!A0.ok) return;
       download(slug(d.title) + '-answers.measurelab.json', JSON.stringify(measureLabFile(d, A0), null, 2), 'application/json');
-      toast('Saved. Open the file in MeasureLab to use the answers in an uncertainty budget.');
+      toast('Saved. Open the file in JB Measure to use the answers in an uncertainty budget.');
     } else if (act === 'svg' && d) {
       var A1 = analyse(d); if (!A1.ok) return;
       download(slug(d.title) + '-graph.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + pubFigure(d, A1).svg, 'image/svg+xml'); toast('SVG downloaded.');
@@ -996,7 +996,7 @@
       var rb = reportBody(d);
       if (!rb.ok) return;
       getReportCss().then(function (css) {
-        var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · FitLab report</title><style>body{margin:0;padding:16px 0;background:#f0f2f5}' + css + '</style></head><body>' + rb.html + '</body></html>';
+        var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Fit report</title><style>body{margin:0;padding:16px 0;background:#f0f2f5}' + css + '</style></head><body>' + rb.html + '</body></html>';
         download(slug(d.title) + '-fit-report.html', doc, 'text/html');
         toast('Report downloaded.');
       }).catch(function () { toast('The report could not be made offline. Try again online once.'); });
@@ -1064,7 +1064,7 @@
     var t = e.target, f = t.getAttribute('data-f'), d = current.d;
     if (!f || !d) return;
     var k = t.getAttribute('data-k');
-    if (f === 'title') { d.title = t.value.slice(0, 120) || 'Untitled fit'; document.title = d.title + ' · FitLab'; touch(d); return; }
+    if (f === 'title') { d.title = t.value.slice(0, 120) || 'Untitled fit'; document.title = d.title + ' · JB Fit'; touch(d); return; }
     if (f === 'var') {
       var v = d[t.getAttribute('data-v')];
       if (k === 'sym') {
@@ -1121,7 +1121,7 @@
         items.push(d); save();
         toast('Opened “' + d.title + '”.');
         go('#/f/' + d.id + '/' + (analyse(d).ok ? 'results' : 'data'));
-      } catch (err) { toast('That file is not a FitLab fit.'); }
+      } catch (err) { toast('That file is not a JB Fit fit.'); }
     };
     reader.readAsText(file);
   });

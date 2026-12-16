@@ -1,13 +1,13 @@
-# FitLab
+# JB Fit
 
-Fit a curve to your readings and find out what it really tells you. FitLab does weighted least-squares fitting with the Levenberg–Marquardt method, gives every parameter with its uncertainty, checks the fit with residuals, χ² and a runs test, compares models with AIC and BIC, and turns the fitted curve into the answers you need, each with its own uncertainty and a sentence in plain words. It runs entirely in the browser: no server, no database, no sign-in. Fits are saved on the device (browser storage) and can be saved to and opened from a file.
+Fit a curve to your readings and find out what it really tells you. JB Fit does weighted least-squares fitting with the Levenberg–Marquardt method, gives every parameter with its uncertainty, checks the fit with residuals, χ² and a runs test, compares models with AIC and BIC, and turns the fitted curve into the answers you need, each with its own uncertainty and a sentence in plain words. It runs entirely in the browser: no server, no database, no sign-in. Fits are saved on the device (browser storage) and can be saved to and opened from a file.
 
 ## What it does
 
 - Data: type or paste readings, or open a CSV file. Each line is x and y, then if you have them the uncertainty of y and of x. A constant u(y) or u(x) can be set for all points. A line starting with # is kept but left out of the fit, and any point can be switched off with one tap.
 - Models: straight line (with or without intercept), quadratic, cubic, quadratic through zero, exponential growth or decay, exponential approach to a level, power law, logarithmic, saturation curve, logistic curve, Gaussian (with or without baseline), Lorentzian, sine wave, damped oscillation, or your own formula with + − * / ^, brackets and the usual functions. Every name in your formula other than x becomes a parameter.
 - Fitting: weighted least squares by Levenberg–Marquardt with QR factorisation and scaled steps; starting values found automatically (grid search for the built-in models, seeded multistart when a fit is hard). Uncertainties in x are handled by the effective-variance method.
-- Weighting: by the given uncertainties (absolute), relative weights scaled by the scatter, or no weights. FitLab says which it used and why.
+- Weighting: by the given uncertainties (absolute), relative weights scaled by the scatter, or no weights. JB Fit says which it used and why.
 - Parameters with standard uncertainty, interval at 68.27%, 90%, 95% or 99% (t-distribution where the scatter sets the scale), relative uncertainty, covariance and correlation matrix, with strongly correlated pairs marked.
 - Goodness of fit: χ², reduced χ² with its p-value, R² and adjusted R², residual standard deviation, the Wald–Wolfowitz runs test on the residual signs, residual plot and table with large residuals flagged.
 - Answers from the curve, each with uncertainty by error propagation through the full covariance: the value at a given x, the x for a given y, the highest or lowest point, the area under the curve, or any formula in the parameters.
@@ -17,7 +17,7 @@ Fit a curve to your readings and find out what it really tells you. FitLab does 
 - Publication graphs: journal one-column and two-column sizes, slide and square presets or your own size, font and font size, colour or black and white, markers, error bars, bands, legend and a results box. Downloads as SVG, or PNG at 150, 300 or 600 dpi, plus the curve as CSV.
 - Everyday templates with realistic Indian values: best cruising speed for mileage (and the petrol cost of driving fast), car stopping distance (reaction time and braking), concrete cube strength gain (IS 10262 target for M25), fertiliser dose for the best paddy yield (including the urea that pays for itself), solar panel output through the day (units made and their value at the tariff), when the water tank will be empty, and a blank fit.
 - Every result also comes in plain words, on screen and in the report.
-- Answers can be saved as a file that opens in MeasureLab, so a fitted result can go into an uncertainty budget.
+- Answers can be saved as a file that opens in JB Measure, so a fitted result can go into an uncertainty budget.
 - Report as a single web page to download, or print and save as PDF. Readings, fitted values and residuals as a CSV file for spreadsheets.
 - Installs as an app on phones and computers and works offline. Light and dark themes.
 

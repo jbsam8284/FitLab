@@ -1,4 +1,4 @@
-/* FitLab formulas (shared with MeasureLab): a small, safe expression language (no eval).
+/* JB Fit formulas (shared with JB Measure): a small, safe expression language (no eval).
    Parses a formula such as  4*pi^2*L/T^2  into a tree, finds its variables, evaluates it,
    differentiates it symbolically (for sensitivity coefficients) and prints it neatly.
    Operators: + - * / ^ (or **), brackets. Constant: pi (or π).

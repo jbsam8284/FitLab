@@ -1,6 +1,6 @@
 {
-  "name": "FitLab",
-  "short_name": "FitLab",
+  "name": "JB Fit",
+  "short_name": "JB Fit",
   "description": "Scientific curve fitting, parameter estimation, residual analysis and model comparison in your browser.",
   "id": "./",
   "start_url": "./",

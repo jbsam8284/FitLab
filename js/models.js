@@ -1,4 +1,4 @@
-/* FitLab ready-made models. Each has a formula in x, its parameters, and a way to find starting values
+/* JB Fit ready-made models. Each has a formula in x, its parameters, and a way to find starting values
    from the data, so the fit starts close to the answer. The formula is written with x and the page swaps
    in the name of the x variable. */
 (function (root, factory) {

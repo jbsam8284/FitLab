@@ -1,6 +1,6 @@
-/* FitLab statistics: special functions, distributions and rounding.
+/* JB Fit statistics: special functions, distributions and rounding.
    Pure maths, no page code, so it can be tested on its own with Node.
-   The special functions are shared with MeasureLab. */
+   The special functions are shared with JB Measure. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.FLStats = factory();

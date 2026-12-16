@@ -1,4 +1,4 @@
-/* FitLab report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+/* JB Fit report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
 .report {
   --c0: #9aa0a6; --border: #e1e5ea; --text: #191919; --text-2: #5b636e; --soft: #f0f2f5; --brand: #b5501c; --gum: #e8663d; --mcb: #b5501c; --spec: #0a7a2f;
   --r1-bg: #cfeed5; --r1-fg: #0d5a22; --r2-bg: #fbe9a6; --r2-fg: #5c4500;
@@ -104,7 +104,7 @@
   .report .r-sim > .card { break-inside: avoid; }
 }
 
-/* FitLab additions */
+/* JB Fit additions */
 .report var { font-family: "Cambria Math", "STIX Two Math", Cambria, "Times New Roman", serif; font-style: italic; font-size: 1.06em; }
 .report .big-result { font-size: 1.5rem; font-weight: 700; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
 .report .r-lead { font-size: 1rem; font-weight: 500; }
@@ -140,7 +140,7 @@
 .report .plain-words p { margin: 0; }
 .report .plain-words p + p { margin-top: 3px; line-height: 1.5; }
 
-/* FitLab additions */
+/* JB Fit additions */
 .report .r-fig svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 6px auto; }
 .report .verdicts { list-style: none; padding: 0; margin: 0 0 10px; }
 .report .verdicts li { padding: 6px 10px; border-left: 3px solid #0a7a2f; margin: 4px 0; background: var(--soft); }

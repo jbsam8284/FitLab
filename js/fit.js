@@ -1,4 +1,4 @@
-/* FitLab fitting: weighted least squares by the Levenberg–Marquardt method, parameter uncertainties,
+/* JB Fit fitting: weighted least squares by the Levenberg–Marquardt method, parameter uncertainties,
    goodness of fit, model comparison, confidence and prediction bands, and answers worked out from the fit.
    Pure maths, no page code, so it can be tested on its own with Node. */
 (function (root, factory) {

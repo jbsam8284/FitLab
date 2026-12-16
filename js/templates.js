@@ -1,4 +1,4 @@
-/* FitLab ready-made fits, taken from everyday work in India.
+/* JB Fit ready-made fits, taken from everyday work in India.
    Each gives the two quantities, example readings, the model, the answers it works out and a plain-language
    conclusion. The readings are realistic examples, for the user to replace with their own.
    data: one point per line, "x y" or "x y u(y)".

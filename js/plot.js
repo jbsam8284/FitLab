@@ -1,4 +1,4 @@
-/* FitLab figures: data with error bars, fitted curves, bands, a residual panel, legend and a results box,
+/* JB Fit figures: data with error bars, fitted curves, bands, a residual panel, legend and a results box,
    drawn as SVG with no chart library. The same drawing is used on screen and for the exported SVG and PNG.
    Every element carries a class, so the page can recolour it for the dark theme, and its own colours,
    so the exported file looks right anywhere. */
@@ -84,7 +84,7 @@
     return 'M' + f2(x - r) + ' ' + f2(y) + 'a' + f2(r) + ' ' + f2(r) + ' 0 1 0 ' + f2(2 * r) + ' 0a' + f2(r) + ' ' + f2(r) + ' 0 1 0 ' + f2(-2 * r) + ' 0z';
   }
 
-  // spec: see FitLab app.js. Returns { svg, width, height }.
+  // spec: see JB Fit app.js. Returns { svg, width, height }.
   function figure(spec) {
     var W = spec.width || 640, H = spec.height || 420, fs = spec.fontSize || 13, font = FONTS[spec.font] || FONTS.sans;
     var C = spec.mono ? MONO : COLOR, logx = !!spec.logx, logy = !!spec.logy;
