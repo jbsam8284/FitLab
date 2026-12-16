@@ -1,0 +1,153 @@
+/* FitLab report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+.report {
+  --c0: #9aa0a6; --border: #e1e5ea; --text: #191919; --text-2: #5b636e; --soft: #f0f2f5; --brand: #b5501c; --gum: #e8663d; --mcb: #b5501c; --spec: #0a7a2f;
+  --r1-bg: #cfeed5; --r1-fg: #0d5a22; --r2-bg: #fbe9a6; --r2-fg: #5c4500;
+  --r3-bg: #fdcfa4; --r3-fg: #7a3300; --r4-bg: #f6aaa8; --r4-fg: #7a1010;
+  --before: #e8663d; --after: #3a6fd8; --budget: #191919; --surface: #fff; --surface-2: #f0f2f5;
+  --s0: #9aa0a6; --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  color-scheme: light;
+  background: #fff; color: var(--text); padding: 28px; max-width: 900px; margin: 0 auto;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+.report h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.report h2 { font-size: 1.05rem; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--brand); color: var(--text); }
+.report p { margin: 0 0 8px; }
+.report .muted { color: var(--text-2); }
+.report .small { font-size: .85rem; }
+.report .r-brand { color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; margin: 0 0 4px; }
+.report .r-lead { font-size: 1.15rem; font-weight: 600; }
+.report .r-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.report .r-foot { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--text-2); font-size: .85rem; }
+.report .table-wrap { overflow-x: auto; }
+.report table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.report th, .report td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.report th { color: var(--text-2); font-size: .8rem; font-weight: 600; }
+.report th small { display: block; font-weight: 400; }
+.report .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.report .strong { font-weight: 600; }
+.report table.heat td.num[style] { background: rgba(37, 125, 224, calc(var(--p) * .85)); }
+.report table.heat td[data-dark] { color: #fff; }
+.report .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c, var(--s0)); }
+.report .s0 { --c: var(--s0); } .report .s1 { --c: var(--s1); } .report .s2 { --c: var(--s2); } .report .s3 { --c: var(--s3); }
+.report .s4 { --c: var(--s4); } .report .s5 { --c: var(--s5); } .report .s6 { --c: var(--s6); } .report .s7 { --c: var(--s7); } .report .s8 { --c: var(--s8); }
+.report .ranking { display: grid; gap: 6px; margin: 10px 0; }
+.report .rankrow { display: grid; grid-template-columns: 1.5em minmax(90px, 11em) 1fr 3.5em; gap: 10px; align-items: center; }
+.report .rk { font-weight: 700; color: var(--text-2); text-align: center; }
+.report .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.report .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.report .bar { height: 12px; background: var(--soft); border-radius: 4px; overflow: hidden; }
+.report .fill { display: block; height: 100%; background: var(--c); border-radius: 0 4px 4px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.report .legend, .report .sw-list, .report .statements, .report .plain { list-style: none; margin: 0; padding: 0; }
+.report .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; margin-top: 6px; }
+.report .sw-list li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.report .sw-list span:not(.swatch) { display: block; padding-left: 17px; color: var(--text-2); font-size: .88rem; }
+.report .plain li { padding: 3px 0; }
+.report .statements li { padding: 4px 0 4px 12px; border-left: 3px solid var(--brand); margin: 6px 0; }
+.report .chart { width: 100%; height: auto; display: block; }
+.report .radar { max-width: 380px; margin: 0 auto; }
+.report .chart .grid { fill: none; stroke: var(--border); }
+.report .chart .axis-label { fill: var(--text-2); font-size: 12px; }
+.report .radar .area { fill: var(--c); fill-opacity: .12; stroke: var(--c); stroke-width: 2; }
+.report .radar circle { fill: var(--c); stroke: #fff; stroke-width: 2; }
+.report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.report .r1 { --rb: var(--r1-bg); --rf: var(--r1-fg); } .report .r2 { --rb: var(--r2-bg); --rf: var(--r2-fg); }
+.report .r3 { --rb: var(--r3-bg); --rf: var(--r3-fg); } .report .r4 { --rb: var(--r4-bg); --rf: var(--r4-fg); }
+.report .swatch.r1, .report .swatch.r2, .report .swatch.r3, .report .swatch.r4 { background: var(--rb); box-shadow: inset 0 0 0 1px var(--rf); }
+.report .swatch.before { background: var(--before); } .report .swatch.after { background: var(--after); } .report .swatch.budget { background: var(--budget); width: 3px; }
+.report .chip { display: inline-block; white-space: nowrap; border-radius: 999px; padding: 1px 8px; font-size: .78rem; font-weight: 700; background: var(--rb); color: var(--rf); }
+.report .code { display: inline-block; min-width: 2.3em; margin-right: 6px; font-weight: 700; font-size: .76rem; color: var(--brand); }
+.report .matrix-wrap { margin: 4px 0; }
+.report .axis-note { margin: 0 0 3px; font-size: .75rem; color: var(--text-2); font-weight: 600; }
+.report .axis-note.right { text-align: right; margin: 3px 0 0; }
+.report .matrix { display: grid; gap: 3px; }
+.report .mcell { position: relative; min-height: 50px; border-radius: 6px; padding: 16px 3px 3px; background: var(--rb); color: var(--rf); display: flex; flex-wrap: wrap; gap: 2px; align-content: flex-start; justify-content: center; }
+.report .mcell .sc { position: absolute; top: 2px; left: 5px; font-size: .65rem; font-weight: 600; opacity: .7; }
+.report .ax { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: .7rem; color: var(--text-2); text-align: center; line-height: 1.15; }
+.report .ax b { color: var(--text); }
+.report .ay { align-items: flex-end; text-align: right; padding-right: 5px; }
+.report .ax-x { justify-content: flex-start; padding-top: 3px; }
+.report .rchip { border-radius: 5px; padding: 1px 5px; font-size: .7rem; font-weight: 700; background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.report .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.report .tile { background: var(--soft); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; border-top: 4px solid var(--border); }
+.report .tile.before { border-top-color: var(--before); } .report .tile.after { border-top-color: var(--after); }
+.report .tl { font-size: .75rem; color: var(--text-2); font-weight: 600; }
+.report .tv { font-size: 1.2rem; font-weight: 700; }
+.report .ts { font-size: .75rem; color: var(--text-2); }
+.report .callout { background: #fbede4; border-radius: 8px; padding: 8px 10px; margin: 8px 0 0; font-weight: 600; }
+.report .eyebrow { text-transform: uppercase; letter-spacing: .05em; font-size: .72rem; color: var(--text-2); font-weight: 700; margin: 0 0 2px; }
+.report .r-sim .card h2 { font-size: .98rem; border-bottom: 0; margin: 16px 0 6px; padding: 0; }
+.report .r-sim .card h2 + .lead-2, .report .lead-2 { margin-bottom: 4px; }
+.report .r-h { margin-top: 22px; }
+.report .chart { max-width: 640px; }
+.report .chart .tick, .report .chart .axis-title { fill: var(--text-2); font-size: 12px; }
+.report .chart .tick.strong { fill: var(--text); font-weight: 600; }
+.report .chart .hbar { fill-opacity: .55; }
+.report .chart .before .hbar { fill: var(--before); } .report .chart .after .hbar { fill: var(--after); }
+.report .chart .curve { fill: none; stroke-width: 2.5; }
+.report .chart .curve.before { stroke: var(--before); } .report .chart .curve.after { stroke: var(--after); }
+.report .chart .mark { stroke: var(--budget); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.report tr.total td { font-weight: 700; border-bottom: 0; }
+.report .status { font-size: .76rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--soft); white-space: nowrap; }
+.report .st-done { background: var(--r1-bg); color: var(--r1-fg); } .report .st-doing { background: var(--r2-bg); color: var(--r2-fg); }
+.report .hide-narrow { display: table-cell; }
+@media (max-width: 640px) {
+  .report { padding: 16px; }
+  .report .r-two { grid-template-columns: 1fr; }
+  .report .tiles { grid-template-columns: 1fr 1fr; }
+  .report .rankrow { grid-template-columns: 1.4em minmax(70px, 7.5em) 1fr 3.2em; gap: 8px; }
+}
+@media print {
+  .report { padding: 0; max-width: none; }
+  .report section { break-inside: avoid; }
+  .report .r-sim > .card { break-inside: avoid; }
+}
+
+/* FitLab additions */
+.report var { font-family: "Cambria Math", "STIX Two Math", Cambria, "Times New Roman", serif; font-style: italic; font-size: 1.06em; }
+.report .big-result { font-size: 1.5rem; font-weight: 700; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.report .r-lead { font-size: 1rem; font-weight: 500; }
+.report .formula-view { font-size: 1.15rem; padding: 8px 12px; background: var(--soft); border-radius: 8px; overflow-x: auto; white-space: nowrap; }
+.report .formula-view sup { font-size: .7em; }
+.report table.budget { min-width: 680px; font-size: .84rem; }
+.report table.budget tr.grp td { background: var(--soft); font-weight: 600; border-bottom: 0; }
+.report table.budget tr.grp td .muted { font-weight: 400; }
+.report table.budget th small { display: inline; margin-left: 3px; }
+.report table.mini td:first-child { white-space: normal; }
+.report .rankrow { grid-template-columns: minmax(90px, 14em) 1fr 3.5em; }
+.report .fill.s1 { background: var(--brand); } .report .fill.s2 { background: var(--s1); } .report .fill.s3 { background: var(--s3); } .report .fill.s4 { background: var(--s4); }
+.report .fill.s5 { background: var(--s2); } .report .fill.s6 { background: var(--s5); } .report .fill.s7 { background: var(--s6); } .report .fill.s8 { background: var(--s0); }
+.report .derivs { list-style: none; margin: 0; padding: 0; }
+.report .derivs li { padding: 5px 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.report .derivs .eqn { white-space: nowrap; }
+.report .chart .mcbars .hbar { fill: var(--mcb); fill-opacity: .38; }
+.report .chart .gumcurve { fill: none; stroke: var(--gum); stroke-width: 2.5; }
+.report .chart .mark { stroke-width: 1.5; stroke-dasharray: 5 4; stroke: var(--text-2); }
+.report .chart .mark.gum { stroke: var(--gum); }
+.report .chart .mark.mcm { stroke: var(--mcb); stroke-dasharray: none; stroke-width: 2; }
+.report .chart .mark.spec { stroke: var(--spec); stroke-dasharray: 2 3; stroke-width: 2; }
+.report .chart .tick.mk { font-size: 11px; font-weight: 600; }
+.report .chart .tick.mk.gum { fill: var(--gum); } .report .chart .tick.mk.mcm { fill: var(--mcb); } .report .chart .tick.mk.spec { fill: var(--spec); }
+.report .swatch.mcbar { background: var(--mcb); opacity: .5; }
+.report .swatch.gumline { background: var(--gum); height: 3px; vertical-align: 3px; }
+.report .swatch.mcmark { background: var(--mcb); width: 3px; }
+.report .swatch.specmark { background: var(--spec); width: 3px; }
+.report .ok-text { color: #0a7a2f; } .report .warn-text { color: #a35200; }
+@media (max-width: 640px) { .report .rankrow { grid-template-columns: minmax(70px, 8em) 1fr 3.2em; } .report .big-result { font-size: 1.25rem; } }
+
+.report .plain-words { border-left: 4px solid #b5501c; background: #fbf1ea; border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 8px 0 10px; }
+.report .plain-words p { margin: 0; }
+.report .plain-words p + p { margin-top: 3px; line-height: 1.5; }
+
+/* FitLab additions */
+.report .r-fig svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 6px auto; }
+.report .verdicts { list-style: none; padding: 0; margin: 0 0 10px; }
+.report .verdicts li { padding: 6px 10px; border-left: 3px solid #0a7a2f; margin: 4px 0; background: var(--soft); }
+.report .verdicts li.warn { border-left-color: #a35200; }
+.report .formula-view { overflow-x: auto; white-space: nowrap; font-size: 1.1rem; padding: 6px 10px; background: var(--soft); border-radius: 8px; }
+.report .big-result .unit { font-size: .6em; color: var(--text-2); }
+.report table.mini tr.flag td { color: #a35200; font-weight: 600; }
+.report table.corr td.strong { color: #a35200; font-weight: 700; }
+.report .warn-text { color: #a35200; display: block; font-size: .85rem; }
+.report table.kv th { width: 40%; }
