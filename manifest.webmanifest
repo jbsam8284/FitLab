@@ -2,7 +2,7 @@
   "name": "JB Fit",
   "short_name": "JB Fit",
   "description": "Scientific curve fitting, parameter estimation, residual analysis and model comparison in your browser.",
-  "id": "./",
+  "id": "/FitLab/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
